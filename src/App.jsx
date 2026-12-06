@@ -19,7 +19,7 @@ function SiteHeader() {
                     navigate('/')
                 }}
             >
-                TrueBadr
+                Badr Blogs
             </a>
         </header>
     )
@@ -38,17 +38,17 @@ function HomePage() {
                                 navigate(`/${article.id}`)
                             }}
                         >
-                            <span className="article-heading">
-    <span className="article-number">{article.id}</span>
-    <span className="article-title">{article.title}</span>
-</span>
+                            <span className="article-number">{article.id}</span>
+                            <span className="article-separator" aria-hidden="true">-</span>
+                            <span className="article-title">{article.title}</span>
                         </a>
 
                         <div className="article-meta">
                             <time dateTime={article.date}>
                                 {formatDate(article.date)}
                             </time>
-                            <span>قراءة {article.readingTime} دقائق</span>
+                            <span className="meta-separator" aria-hidden="true">·</span>
+                            <span>{formatReadingTime(article.readingTime)}</span>
                         </div>
                     </article>
                 ))}
@@ -62,11 +62,11 @@ function ArticlePage({ id }) {
 
     useEffect(() => {
         document.title = article
-            ? `${article.title} — TrueBadr`
-            : 'المقال غير موجود — TrueBadr'
+            ? `${article.title} — Badr Blogs`
+            : 'المقال غير موجود — Badr Blogs'
 
         return () => {
-            document.title = 'TrueBadr'
+            document.title = 'Badr Blogs'
         }
     }, [article])
 
@@ -92,6 +92,17 @@ function ArticlePage({ id }) {
     return (
         <main>
             <article>
+                <a
+                    className="back-link"
+                    href="/"
+                    onClick={(event) => {
+                        event.preventDefault()
+                        navigate('/')
+                    }}
+                >
+                    → كل المقالات
+                </a>
+
                 <header className="article-header">
                     <p className="article-id">{article.id}</p>
                     <h1>{article.title}</h1>
@@ -100,7 +111,8 @@ function ArticlePage({ id }) {
                         <time dateTime={article.date}>
                             {formatDate(article.date)}
                         </time>
-                        <span>قراءة {article.readingTime} دقائق</span>
+                        <span className="meta-separator" aria-hidden="true">·</span>
+                        <span>{formatReadingTime(article.readingTime)}</span>
                     </div>
                 </header>
 
@@ -110,6 +122,13 @@ function ArticlePage({ id }) {
             </article>
         </main>
     )
+}
+
+function formatReadingTime(minutes) {
+    if (minutes === 1) return 'دقيقة'
+    if (minutes === 2) return 'دقيقتان'
+    if (minutes >= 3 && minutes <= 10) return `${minutes} دقائق`
+    return `${minutes} دقيقة`
 }
 
 function formatDate(date) {
